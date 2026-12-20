@@ -39,7 +39,7 @@ jobs:
       - name: Antidote gate
         env:
           ANTIDOTE_TOKEN: ${{ secrets.ANTIDOTE_TOKEN }}
-        run: pipx run --spec "antidote-gate==0.1.2" antidote-gate
+        run: pipx run --spec "antidote-gate==0.1.3" antidote-gate
 ```
 
 Fetch the history (`fetch-depth: 0` on GitHub, `GIT_DEPTH: 0` on GitLab): the base must be in
@@ -94,12 +94,13 @@ The files the change touches, in both versions, and the dependency manifests; af
 dependency change, the other files a rule depends on. Gzip-compressed, over HTTPS, with the
 token. See [SECURITY.md](SECURITY.md).
 
-## Issues
+## Contributing
 
-Questions and bug reports: [issues](https://github.com/antidote-codes/antidote-gate/issues).
-Vulnerabilities: privately, see [SECURITY.md](SECURITY.md). Pull requests are not accepted.
+Questions, bug reports and pull requests:
+[issues](https://github.com/antidote-codes/antidote-gate/issues). Vulnerabilities: privately,
+see [SECURITY.md](SECURITY.md).
 
 ## License
 
-Proprietary, © Antidote SA: see [LICENSE](LICENSE). Free to run, unmodified, with the Antidote
-service only.
+[MIT](LICENSE) © Antidote SA. The client is free software; the Antidote service it talks to
+needs an Antidote account and its gate token.
