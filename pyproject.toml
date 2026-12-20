@@ -12,6 +12,7 @@ classifiers = [
     "Programming Language :: Python :: 3",
     "Environment :: Console",
     "Topic :: Software Development :: Quality Assurance",
+    "Typing :: Typed",
 ]
 dependencies = []
 
@@ -29,6 +30,9 @@ build-backend = "setuptools.build_meta"
 
 [tool.setuptools.packages.find]
 where = ["src"]
+
+[tool.setuptools.package-data]
+antidote_gate = ["py.typed"]
 
 # One source for the version: antidote_gate.__version__ (the release tag v<version> follows it).
 [tool.setuptools.dynamic]
