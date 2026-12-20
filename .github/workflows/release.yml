@@ -1,0 +1,85 @@
+# Publishes antidote-gate to PyPI when a push to main changes its version
+# (src/antidote_gate/__init__.py: __version__), then tags it v<version> with a GitHub release.
+# Trusted Publishing: PyPI accepts this workflow, in the `pypi` environment, without a token.
+name: release
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+jobs:
+  version:
+    name: Is the version new?
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      version: ${{ steps.read.outputs.version }}
+      new: ${{ steps.read.outputs.new }}
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - id: read
+        run: |
+          version=$(sed -n 's/^__version__ = "\(.*\)"$/\1/p' src/antidote_gate/__init__.py)
+          [ -n "$version" ] || { echo "::error::no __version__"; exit 1; }
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+          if git rev-parse -q --verify "refs/tags/v$version" >/dev/null; then
+            echo "new=false" >> "$GITHUB_OUTPUT"
+            if ! git diff --quiet "v$version" HEAD -- src; then
+              echo "::warning::the client changed since v$version but its version did not: bump __version__ to publish it"
+            fi
+          else
+            echo "new=true" >> "$GITHUB_OUTPUT"
+          fi
+
+  publish:
+    name: Publish ${{ needs.version.outputs.version }} to PyPI
+    needs: version
+    if: needs.version.outputs.new == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    environment:
+      name: pypi
+      url: https://pypi.org/project/antidote-gate/${{ needs.version.outputs.version }}/
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@37802adc94f370d6bfd71619e3f0bf239e1f3b78 # v7.6.0
+        with:
+          enable-cache: false # nothing cached may reach a published build
+      - name: Tests on the oldest Python
+        run: uv run --python 3.9 pytest
+      - name: Build
+        run: uv build
+      - name: Publish
+        uses: pypa/gh-action-pypi-publish@7245906fb61fa33a13554f9d5fb856fe61758086 # v1.14.3
+
+  tag:
+    name: Tag v${{ needs.version.outputs.version }}
+    needs: [version, publish]
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ needs.version.outputs.version }}
+        run: >
+          gh release create "v$VERSION" --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA"
+          --title "antidote-gate $VERSION" --generate-notes
+          --notes "pip install antidote-gate==$VERSION"

@@ -1,0 +1,45 @@
+Antidote Gate Client License
+
+Copyright (c) 2026 Antidote SA. All rights reserved.
+
+This license covers the software "antidote-gate" (the "Software"): the client of the Antidote
+CI gate, as distributed in this package and by the Antidote service. It does not grant any
+right in the Antidote service itself, its detection rules, its data or its other software.
+
+1. Permitted use. You may install and run unmodified copies of the Software, free of charge,
+   solely to send changes to the Antidote service (https://antidote.codes) and receive its
+   verdicts, under an Antidote account and in accordance with the Antidote terms of service
+   (https://antidote.codes/terms). You may do so on machines you control or that run on your
+   behalf, including continuous integration runners.
+
+2. Copies. You may make the copies needed for that use, including in your own build images,
+   caches and CI configurations, provided this license and the copyright notice stay with
+   every copy.
+
+3. Restrictions. Except as expressly permitted above, you may not:
+   a. modify, translate, adapt or create derivative works of the Software;
+   b. distribute, sell, sublicense, rent or otherwise make the Software available to third
+      parties, other than unmodified copies used within the permitted use;
+   c. use the Software, or any part of it, with any service other than Antidote, or to build
+      or help build a product or service that competes with Antidote;
+   d. use the Software to circumvent the Antidote service's authentication, quotas or limits,
+      or to access it in a way its terms of service do not allow;
+   e. remove or alter any copyright, license or proprietary notice.
+
+4. Ownership. The Software is licensed, not sold. Antidote SA and its licensors retain all
+   rights, title and interest in the Software. All rights not expressly granted are reserved.
+
+5. Termination. This license ends automatically if you breach it or if your right to use
+   the Antidote service ends. On termination you must stop using the Software and delete
+   your copies.
+
+6. No warranty. THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+   IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A
+   PARTICULAR PURPOSE AND NON-INFRINGEMENT, TO THE EXTENT PERMITTED BY APPLICABLE LAW.
+
+7. Limitation of liability. TO THE EXTENT PERMITTED BY APPLICABLE LAW, IN NO EVENT SHALL
+   ANTIDOTE SA OR ITS LICENSORS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN
+   AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE
+   SOFTWARE OR ITS USE.
+
+For any use not covered by this license, contact Antidote SA through https://antidote.codes.
